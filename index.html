@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>応援バット</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #000;
+      color: #fff;
+    }
+
+    #child-view {
+      text-align: center;
+      position: relative; /* ボタンが重なりで覆われないよう */
+      z-index: 0;
+    }
+
+    #hit-count {
+      font-size: 5rem;
+    }
+
+    #flame-animation {
+      width: 100px;
+      height: 100px;
+      margin: 20px auto;
+      background: red;
+      border-radius: 50%;
+      animation: flame 1s infinite;
+      pointer-events: none; /* アニメーション要素がクリックを妨げない */
+      z-index: 0;
+    }
+
+    .level-0 { background: gray; }
+    .level-1 { background: orange; }
+    .level-2 { background: red; }
+    .level-3 { background: yellow; }
+    .level-4 { background: white; }
+
+    #search-btn {
+      font-size: 1.25rem;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      z-index: 1; /* ボタンを前面に出す */
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes flame {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="child-view">
+      <div id="hit-count">0</div>
+      <div id="flame-animation" class="level-0"></div>
+      <div id="parent-gate" class="hidden"></div>
+    </div>
+    <div id="parent-panel" class="hidden">
+      <div id="stats">
+        <p>合計回数: <span id="total-hits">0</span></p>
+        <p>直近30秒: <span id="recent-hits">0</span></p>
+        <p>情熱Lv: <span id="passion-level">0</span></p>
+      </div>
+      <div id="controls">
+        <button id="test-vibration">しんどうテスト</button>
+        <button id="pause">いったん止める</button>
+        <button id="close-panel">とじる</button>
+      </div>
+    </div>
+    <div id="connection">
+      <button id="scan-button">さがす</button>
+      <button id="connect-button" class="hidden">つなぐ</button>
+      <button id="start-cheering" class="hidden">応援をはじめる</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
